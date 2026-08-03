@@ -1,0 +1,19 @@
+[package]
+name = "student-ppx/deepsurvapp"   # 替换为你的 Wasmer 用户名/项目名
+version = "0.1.0"
+
+[dependencies]
+"wasmer/python" = "3.10"           # 明确使用 Python 3.10
+
+[fs]
+"/src" = "./"                      # 将当前目录映射到容器内 /src
+
+[[command]]
+name = "start"
+module = "wasmer/python:python"
+runner = "wasi"
+[command.annotations.wasi]
+# 使用 gunicorn 作为生产服务器（如果依赖中有 gunicorn）
+# 或使用 uvicorn 但注意命令格式
+main-args = ["-m", "gunicorn", "--bind", "0.0.0.0:8080", "app:app"]
+env = ["PYTHONEXECUTABLE: /bin/python"]

@@ -1,4 +1,6 @@
-flask==2.3.3
+flask
 tensorflow==2.10.0
-scikit-learn==1.2.2
-numpy==1.22.0
+numpy
+scikit-learn
+deepsurvk
+gunicorn          # 如果使用 gunicorn
